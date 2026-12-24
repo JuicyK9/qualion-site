@@ -208,6 +208,47 @@ footer button{background:none;border:0;padding:0;cursor:pointer;color:inherit;fo
 @media (max-width:560px){.check-opts{grid-template-columns:1fr}.check-opt{min-height:58px}}
 @media (prefers-reduced-motion:reduce){.check-progress .fill{transition:none}}
 
+
+/* Ferramentas gratuitas: gerador de etiquetas + biblioteca de modelos */
+.tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tool-card{display:flex;flex-direction:column;gap:8px}
+.tool-card p{flex:1}
+.tool-card .btn{align-self:flex-start}
+#gerador-etiquetas,#biblioteca-modelos{scroll-margin-top:92px}
+details[id^="duvida-"]{scroll-margin-top:92px}
+.et-form{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow-sm);padding:clamp(18px,4vw,28px)}
+.et-form label{display:flex;flex-direction:column;gap:6px;font-weight:700;color:var(--teal-2);font-size:15px}
+.et-form label.full{grid-column:1/-1}
+.et-form input,.et-form select{font:inherit;font-weight:600;color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:50px;background:#fff;width:100%}
+.et-form input:focus,.et-form select:focus{outline:3px solid var(--yellow);outline-offset:1px;border-color:var(--teal)}
+.et-actions{grid-column:1/-1;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.et-msg{grid-column:1/-1;margin:0;font-size:14.5px;color:var(--bordo);font-weight:700;display:none}
+.et-msg.show{display:block}
+.et-folha{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.et-etiqueta{border:1.6px solid var(--teal);border-radius:12px;overflow:hidden;background:#fff}
+.et-etiqueta .et-top{background:var(--teal);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:6px 12px;font-weight:800;font-size:13.5px}
+.et-etiqueta .et-top span:last-child{font-weight:600;color:#d7e8e4;font-size:12px}
+.et-etiqueta .et-corpo{padding:10px 12px 12px}
+.et-etiqueta .et-produto{font-family:"Sora",sans-serif;font-weight:800;font-size:19px;color:var(--teal-2);line-height:1.2;margin-bottom:6px;overflow-wrap:anywhere}
+.et-etiqueta .et-linha{display:flex;justify-content:space-between;gap:10px;font-size:14.5px;color:var(--muted);padding:2px 0}
+.et-etiqueta .et-linha b{color:var(--ink)}
+.et-etiqueta .et-val b{color:var(--bordo);font-size:16px}
+.modelo-card{display:flex;flex-direction:column;gap:8px}
+.modelo-card p{flex:1}
+.modelo-card .btn{align-self:flex-start}
+@media (max-width:860px){.tools-grid{grid-template-columns:1fr}}
+@media (max-width:560px){.et-form{grid-template-columns:1fr}.et-folha{grid-template-columns:1fr}}
+@media print{
+  @page{size:A4;margin:10mm}
+  header,footer,.wa-float,.no-print{display:none!important}
+  body{background:#fff;padding:0}
+  .wrap{max-width:none;padding:0}
+  .panel{display:none!important}
+  #panel-ferramentas{display:block!important;padding:0}
+  .et-folha{grid-template-columns:1fr 1fr;gap:4mm;margin:0}
+  .et-etiqueta{border-radius:3mm;break-inside:avoid;page-break-inside:avoid}
+  .et-etiqueta .et-top,.et-etiqueta .et-val b{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -230,6 +271,19 @@ footer button{background:none;border:0;padding:0;cursor:pointer;color:inherit;fo
   ]
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Achei produto vencido na prateleira. O que eu faço?", "acceptedAnswer": {"@type": "Answer", "text": "Tire da prateleira na hora e separe num lugar identificado, para não voltar para a venda sem querer. Produto vencido não se vende. Depois, dê uma olhada nos vizinhos de prateleira e anote o que venceu, para ajustar a próxima compra."}},
+    {"@type": "Question", "name": "A Vigilância passou aqui e deu um prazo. E agora?", "acceptedAnswer": {"@type": "Answer", "text": "Respire e leia o papel com calma: o que importa é o que está escrito nele e a data do prazo. Anote o prazo num lugar visível, comece pelo que foi pedido e guarde os comprovantes do que for resolvendo. Não ignore o prazo."}},
+    {"@type": "Question", "name": "Quanto custa a primeira conversa com a Quali On?", "acceptedAnswer": {"@type": "Answer", "text": "A primeira conversa é sem compromisso: você conta como está a loja e a gente explica como pode ajudar. Se fizer sentido seguir, qualquer valor de um trabalho é combinado antes, com você, sem surpresa depois."}},
+    {"@type": "Question", "name": "Como funciona o diagnóstico por vídeo?", "acceptedAnswer": {"@type": "Answer", "text": "Pelo aplicativo da Quali On você agenda e um dos nossos consultores conversa com você por vídeo. Você mostra a loja pelo celular, do seu jeito, e recebe uma leitura do que merece atenção primeiro. Vale para o Brasil inteiro; no ABC, também atendemos presencialmente."}},
+    {"@type": "Question", "name": "Quais documentos a loja precisa ter em dia?", "acceptedAnswer": {"@type": "Answer", "text": "De forma geral: licença e alvará da loja, comprovante da dedetização e os registros do dia a dia, como temperatura, limpeza e recebimento de mercadoria. O ideal é tudo numa pasta fácil de achar, com as datas de vencimento anotadas."}}
+  ]
+}
+</script>
 </head>
 <body>
 <header>
@@ -242,6 +296,7 @@ footer button{background:none;border:0;padding:0;cursor:pointer;color:inherit;fo
       <button role="tab" data-tab="inicio" aria-selected="true">Início</button>
       <button role="tab" data-tab="servicos" aria-selected="false">Serviços</button>
       <button role="tab" data-tab="checklist" aria-selected="false">Checklist</button>
+      <button role="tab" data-tab="ferramentas" aria-selected="false">Ferramentas</button>
       <button role="tab" data-tab="como" aria-selected="false">Como funciona</button>
       <button role="tab" data-tab="area" aria-selected="false">Área de atendimento</button>
       <button role="tab" data-tab="perguntas" aria-selected="false">Perguntas</button>
@@ -260,6 +315,7 @@ footer button{background:none;border:0;padding:0;cursor:pointer;color:inherit;fo
     <button data-tab="inicio" aria-selected="true">Início</button>
     <button data-tab="servicos" aria-selected="false">Serviços</button>
     <button data-tab="checklist" aria-selected="false">Checklist da loja</button>
+    <button data-tab="ferramentas" aria-selected="false">Ferramentas gratuitas</button>
     <button data-tab="como" aria-selected="false">Como funciona</button>
     <button data-tab="area" aria-selected="false">Área de atendimento</button>
     <button data-tab="perguntas" aria-selected="false">Perguntas</button>
@@ -315,6 +371,16 @@ footer button{background:none;border:0;padding:0;cursor:pointer;color:inherit;fo
       <div><h3>Sua loja passaria hoje se a Vigilância chegasse?</h3><p>Responda 10 perguntinhas rápidas, sem cadastro, e veja como sua loja está. Leva menos de 1 minuto.</p></div>
       <button class="btn btn-primary" data-tab="checklist">Fazer o checklist</button>
     </div>
+
+    <div class="section">
+      <h2>Ferramentas gratuitas para o dia a dia</h2>
+      <p>Coisas simples que ajudam a loja a ficar organizada, sem cadastro e sem custo. É só usar.</p>
+      <div class="grid3 tools-grid">
+        <div class="card tool-card"><div class="num">✓</div><h3>Checklist da loja</h3><p>10 perguntinhas rápidas para ver como sua loja está hoje, em menos de 1 minuto.</p><button class="btn btn-ghost" data-tab="checklist">Fazer o checklist</button></div>
+        <div class="card tool-card"><div class="num">🏷</div><h3>Etiquetas de validade</h3><p>Preencha produto, datas e responsável e imprima as etiquetas prontas, várias por folha.</p><button class="btn btn-ghost" data-tab="ferramentas" data-anchor="gerador-etiquetas">Gerar etiquetas</button></div>
+        <div class="card tool-card"><div class="num">⬇</div><h3>Modelos para baixar</h3><p>Planilha de temperatura, controle de limpeza, registro de recebimento e etiquetas, em PDF com a marca da Quali On.</p><button class="btn btn-ghost" data-tab="ferramentas" data-anchor="biblioteca-modelos">Ver os modelos</button></div>
+      </div>
+    </div>
   </section>
 
   <!-- SERVIÇOS -->
@@ -363,6 +429,76 @@ footer button{background:none;border:0;padding:0;cursor:pointer;color:inherit;fo
     </div>
   </section>
 
+
+  <!-- FERRAMENTAS GRATUITAS -->
+  <section class="panel" id="panel-ferramentas" role="tabpanel">
+    <div class="no-print">
+      <span class="eyebrow"><i></i> Ferramentas gratuitas</span>
+      <div class="section" style="margin-top:18px">
+        <h2>Ferramentas gratuitas para a sua loja</h2>
+        <p>Sem cadastro e sem custo: gere etiquetas de validade prontas para imprimir e baixe os modelos de controle que a gente usa no dia a dia. Feitos para a correria de quem toca a loja.</p>
+      </div>
+    </div>
+
+    <div class="section" id="gerador-etiquetas" style="margin-top:26px">
+      <div class="no-print">
+        <h2>Gerador de etiquetas de validade</h2>
+        <p>Preencha os campos, confira as etiquetas aqui embaixo e toque em imprimir. Saem várias por folha A4, prontinhas para recortar e colar nos produtos abertos ou fracionados.</p>
+        <form class="et-form" id="etForm" autocomplete="off">
+          <label class="full">Produto
+            <input type="text" id="etProduto" placeholder="Ex.: Queijo muçarela fatiado" maxlength="60">
+          </label>
+          <label>Data de
+            <select id="etTipo">
+              <option value="Fabricado em">Fabricação</option>
+              <option value="Aberto em" selected>Abertura</option>
+            </select>
+          </label>
+          <label>Data de fabricação/abertura
+            <input type="date" id="etData">
+          </label>
+          <label>Validade
+            <input type="date" id="etValidade">
+          </label>
+          <label>Responsável
+            <input type="text" id="etResp" placeholder="Quem preparou/abriu" maxlength="40">
+          </label>
+          <label>Quantas etiquetas?
+            <select id="etQtd">
+              <option value="6">6 etiquetas</option>
+              <option value="12" selected>12 etiquetas (1 folha)</option>
+              <option value="18">18 etiquetas</option>
+              <option value="24">24 etiquetas (2 folhas)</option>
+            </select>
+          </label>
+          <p class="et-msg" id="etMsg" role="alert"></p>
+          <div class="et-actions">
+            <button type="button" class="btn btn-primary" id="etPrint">🖨 Imprimir etiquetas</button>
+            <span class="note" style="margin:0">Na tela de impressão, escolha folha A4. Nada do que você digita aqui sai do seu aparelho.</span>
+          </div>
+        </form>
+      </div>
+      <div class="et-folha" id="etFolha" aria-live="polite"></div>
+      <p class="note no-print">Prefere preencher à mão? Baixe a folha de <a class="lnk" href="modelos/etiquetas-validade.pdf" download>etiquetas em branco em PDF</a>, aqui embaixo na biblioteca de modelos.</p>
+    </div>
+
+    <div class="section no-print" id="biblioteca-modelos">
+      <h2>Biblioteca de modelos gratuitos</h2>
+      <p>Modelos em PDF com a marca da Quali On, prontos para imprimir e deixar na parede ou na pasta da loja. Baixe quantos quiser, sem cadastro.</p>
+      <div class="grid2">
+        <div class="card modelo-card"><div class="num">🌡</div><h3>Planilha de temperatura</h3><p>Para anotar a temperatura de geladeiras e freezers nos horários combinados com a equipe, um registro por linha.</p><a class="btn btn-primary" href="modelos/planilha-temperatura.pdf" download>Baixar PDF</a></div>
+        <div class="card modelo-card"><div class="num">🧽</div><h3>Controle de limpeza</h3><p>Quem limpou o quê, quando e quem conferiu. A folha na parede ajuda a não esquecer nenhum cantinho.</p><a class="btn btn-primary" href="modelos/controle-limpeza.pdf" download>Baixar PDF</a></div>
+        <div class="card modelo-card"><div class="num">📦</div><h3>Registro de recebimento</h3><p>Toda mercadoria que entra, anotada: produto, fornecedor, validade e como estava na chegada.</p><a class="btn btn-primary" href="modelos/registro-recebimento.pdf" download>Baixar PDF</a></div>
+        <div class="card modelo-card"><div class="num">🏷</div><h3>Etiquetas de validade</h3><p>Folha com 12 etiquetas em branco para recortar e preencher com caneta, do jeito clássico.</p><a class="btn btn-primary" href="modelos/etiquetas-validade.pdf" download>Baixar PDF</a></div>
+        <div class="card modelo-card"><div class="num">🗓</div><h3>Calendário de obrigações da loja</h3><p>Para colar na parede e anotar, mês a mês, o que vence na sua loja — sem perder nenhuma data de vista. Tem em A4 e em A3, para enxergar de longe.</p><div class="btns"><a class="btn btn-primary" href="modelos/calendario-obrigacoes-a4.pdf" download>Baixar A4</a><a class="btn btn-ghost" href="modelos/calendario-obrigacoes-a3.pdf" download>Baixar A3</a></div></div>
+      </div>
+      <div class="banner">
+        <div><h3>Quer um olhar junto na sua loja?</h3><p>Os modelos ajudam a organizar a rotina. Se quiser, um dos nossos consultores olha a loja com você pelo aplicativo, de qualquer lugar do Brasil — no ABC, também vamos até você.</p></div>
+        <a class="btn btn-primary" href="https://app.qualionconsultoria.com.br" target="_blank" rel="noopener">Abrir o aplicativo</a>
+      </div>
+    </div>
+  </section>
+
   <!-- COMO FUNCIONA -->
   <section class="panel" id="panel-como" role="tabpanel">
     <span class="eyebrow"><i></i> Simples, sem pressão</span>
@@ -408,6 +544,11 @@ footer button{background:none;border:0;padding:0;cursor:pointer;color:inherit;fo
       <details><summary>Como é o atendimento? Presencial ou online?</summary><div class="a">ABC paulista e virtual em todo o Brasil. Presencial no seu estabelecimento ou online, de onde você estiver, pelo <a class="lnk" href="https://app.qualionconsultoria.com.br" target="_blank" rel="noopener">aplicativo da Quali On</a> — nosso serviço virtual, com diagnóstico por vídeo e acompanhamento de documentos à distância.</div></details>
       <details><summary>Como recebo o ebook gratuito?</summary><div class="a">É só preencher o formulário rápido. Nele você pede o <a class="lnk" href="https://docs.google.com/forms/d/e/1FAIpQLSc5C3763DRBoJlsMiqcqON2kHupGmuK6uWQryQPfloeyneAPg/viewform" target="_blank" rel="noopener">ebook</a> “O mínimo obrigatório para evitar autuações sanitárias” e, se quiser, já deixa os dados pra gente combinar a visita.</div></details>
       <details><summary>Preciso ir até vocês?</summary><div class="a">Não. A gente vai até o seu estabelecimento — é lá que a ajuda acontece, olhando a sua rotina de verdade.</div></details>
+      <details id="duvida-produto-vencido"><summary>Achei produto vencido na prateleira. O que eu faço?</summary><div class="a">Tire da prateleira na hora e separe num lugar identificado, para não voltar para a venda sem querer — produto vencido não se vende. Depois, dê uma olhada nos vizinhos de prateleira, porque costuma ter mais um escondido, e anote o que venceu para ajustar a próxima compra. Quer ver como o resto da loja está? Faça o <button class="lnk" data-tab="checklist" style="background:none;border:0;padding:0;cursor:pointer;font:inherit">checklist rápido</button> aqui do site.</div></details>
+      <details id="duvida-vigilancia-prazo"><summary>A Vigilância passou aqui e deu um prazo. E agora?</summary><div class="a">Respire e leia o papel com calma: o que importa é o que está escrito nele e a data do prazo. Anote esse prazo num lugar visível, comece pelo que foi pedido e guarde os comprovantes do que for resolvendo — não deixe para a última semana. Se quiser, um dos nossos consultores lê o documento junto com você e ajuda a montar a ordem das prioridades: é só chamar no <a class="lnk" href="https://wa.me/5511947061188?text=Ol%C3%A1!%20A%20Vigil%C3%A2ncia%20passou%20na%20minha%20loja%20e%20deu%20um%20prazo.%20Podem%20me%20ajudar%20a%20entender%3F" target="_blank" rel="noopener">WhatsApp (11) 94706-1188</a>.</div></details>
+      <details id="duvida-primeira-conversa"><summary>Quanto custa a primeira conversa?</summary><div class="a">A primeira conversa é sem compromisso: você conta como está a loja, a gente escuta e explica como pode ajudar. Se fizer sentido seguir, qualquer valor de um trabalho é combinado antes, com você, sem surpresa depois — nada começa sem o seu sim. Para começar, abra o <a class="lnk" href="https://app.qualionconsultoria.com.br" target="_blank" rel="noopener">aplicativo</a> ou chame no WhatsApp.</div></details>
+      <details id="duvida-diagnostico-video"><summary>Como funciona o diagnóstico por vídeo?</summary><div class="a">Pelo aplicativo da Quali On você agenda um horário e um dos nossos consultores conversa com você por vídeo. Você mostra a loja pelo celular, do seu jeito e no seu ritmo, e recebe uma leitura do que merece atenção primeiro. Vale para o Brasil inteiro; no ABC, também atendemos presencialmente, no seu estabelecimento. Seg–sáb das 07 às 17, e domingo de forma virtual. <a class="lnk" href="https://app.qualionconsultoria.com.br" target="_blank" rel="noopener">Abrir o aplicativo</a>.</div></details>
+      <details id="duvida-documentos"><summary>Quais documentos a loja precisa ter em dia?</summary><div class="a">De forma geral: a licença e o alvará da loja, o comprovante da dedetização e os registros do dia a dia — temperatura dos equipamentos, limpeza e recebimento de mercadoria. O que mais ajuda é tudo numa pasta fácil de achar, com as datas de vencimento anotadas para nada passar batido. Os registros você já pode começar com os <button class="lnk" data-tab="ferramentas" data-anchor="biblioteca-modelos" style="background:none;border:0;padding:0;cursor:pointer;font:inherit">modelos gratuitos</button> aqui do site.</div></details>
       <div class="btns" style="margin-top:20px"><a class="btn btn-wa" href="https://wa.me/5511947061188?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20meu%20estabelecimento." target="_blank" rel="noopener">Perguntar no WhatsApp</a></div>
     </div>
   </section>
@@ -467,6 +608,9 @@ footer button{background:none;border:0;padding:0;cursor:pointer;color:inherit;fo
     <span>WhatsApp (11) 94706-1188</span>
     <a href="https://app.qualionconsultoria.com.br" target="_blank" rel="noopener">Aplicativo — serviço virtual</a>
     <button data-tab="checklist">Checklist da loja</button>
+    <button data-tab="ferramentas" data-anchor="gerador-etiquetas">Etiquetas de validade</button>
+    <button data-tab="ferramentas" data-anchor="biblioteca-modelos">Modelos gratuitos</button>
+    <button data-tab="perguntas">Dúvidas do dono</button>
     <button data-tab="privacidade">Privacidade</button>
   </div>
 </footer>
@@ -475,8 +619,8 @@ footer button{background:none;border:0;padding:0;cursor:pointer;color:inherit;fo
 
 <script>
 (function(){
-  var tabs = ['inicio','servicos','checklist','como','area','perguntas','contato','privacidade'];
-  function show(id){
+  var tabs = ['inicio','servicos','checklist','ferramentas','como','area','perguntas','contato','privacidade'];
+  function show(id, anchor){
     tabs.forEach(function(t){
       var p = document.getElementById('panel-'+t);
       if(p) p.classList.toggle('active', t===id);
@@ -484,11 +628,20 @@ footer button{background:none;border:0;padding:0;cursor:pointer;color:inherit;fo
     document.querySelectorAll('[data-tab]').forEach(function(b){
       if(b.getAttribute('role')==='tab' || b.closest('.drawer-panel')) b.setAttribute('aria-selected', b.getAttribute('data-tab')===id ? 'true':'false');
     });
-    window.scrollTo({top:0, behavior:'smooth'});
     closeDrawer();
+    try{ history.replaceState(null, '', '#' + (anchor || id)); }catch(e){}
+    if(anchor){
+      var alvo = document.getElementById(anchor);
+      if(alvo){ setTimeout(function(){
+        document.documentElement.style.scrollBehavior = 'auto';
+        alvo.scrollIntoView({behavior:'auto', block:'start'});
+        setTimeout(function(){ document.documentElement.style.scrollBehavior = ''; }, 80);
+      }, 60); return; }
+    }
+    window.scrollTo({top:0, behavior:'smooth'});
   }
   document.querySelectorAll('[data-tab]').forEach(function(el){
-    el.addEventListener('click', function(e){ e.preventDefault(); show(el.getAttribute('data-tab')); });
+    el.addEventListener('click', function(e){ e.preventDefault(); show(el.getAttribute('data-tab'), el.getAttribute('data-anchor')); });
   });
   var drawer=document.getElementById('drawer');
   function openDrawer(){ drawer.classList.add('open'); drawer.setAttribute('aria-hidden','false'); }
@@ -497,8 +650,18 @@ footer button{background:none;border:0;padding:0;cursor:pointer;color:inherit;fo
   document.getElementById('drawerClose').addEventListener('click', closeDrawer);
   document.getElementById('drawerBg').addEventListener('click', closeDrawer);
   document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeDrawer(); });
-  var hash = (location.hash||'').replace('#','');
-  if(tabs.indexOf(hash) >= 0) show(hash);
+  function abrirHash(){
+    var hash = (location.hash||'').replace('#','');
+    if(tabs.indexOf(hash) >= 0) show(hash);
+    else if(hash === 'gerador-etiquetas' || hash === 'biblioteca-modelos') show('ferramentas', hash);
+    else if(hash.indexOf('duvida-') === 0){
+      show('perguntas', hash);
+      var det = document.getElementById(hash);
+      if(det && det.tagName === 'DETAILS') det.open = true;
+    }
+  }
+  abrirHash();
+  window.addEventListener('hashchange', abrirHash);
 })();
 </script>
 
@@ -563,6 +726,65 @@ footer button{background:none;border:0;padding:0;cursor:pointer;color:inherit;fo
       '<button type="button" class="check-back" id="checkAgain">Responder de novo</button></div>';
     document.getElementById('checkAgain').addEventListener('click', function(){ atual=0; respostas=[]; render(); });
   }
+  render();
+})();
+</script>
+<script>
+(function(){
+  var produto = document.getElementById('etProduto');
+  if(!produto) return;
+  var tipo = document.getElementById('etTipo');
+  var data = document.getElementById('etData');
+  var validade = document.getElementById('etValidade');
+  var resp = document.getElementById('etResp');
+  var qtd = document.getElementById('etQtd');
+  var folha = document.getElementById('etFolha');
+  var msg = document.getElementById('etMsg');
+  function hoje(){ var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+  if(!data.value) data.value = hoje();
+  function fmt(v){
+    if(!v) return '—';
+    var p = v.split('-');
+    return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : v;
+  }
+  function esc(t){
+    return String(t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; });
+  }
+  function render(){
+    var nome = produto.value.trim() || 'Nome do produto';
+    var n = parseInt(qtd.value, 10) || 12;
+    var html = '';
+    for(var i = 0; i < n; i++){
+      html += '<div class="et-etiqueta"><div class="et-top"><span>Quali On</span><span>validade</span></div>' +
+        '<div class="et-corpo"><div class="et-produto">' + esc(nome) + '</div>' +
+        '<div class="et-linha"><span>' + esc(tipo.value) + '</span><b>' + fmt(data.value) + '</b></div>' +
+        '<div class="et-linha et-val"><span>Validade</span><b>' + fmt(validade.value) + '</b></div>' +
+        '<div class="et-linha"><span>Responsável</span><b>' + esc(resp.value.trim() || '—') + '</b></div>' +
+        '</div></div>';
+    }
+    folha.innerHTML = html;
+    var erro = '';
+    if(data.value && validade.value && validade.value < data.value)
+      erro = 'Opa: a validade está antes da data de fabricação/abertura. Confira as datas antes de imprimir.';
+    msg.textContent = erro;
+    msg.classList.toggle('show', !!erro);
+    return !erro;
+  }
+  [produto, tipo, data, validade, resp, qtd].forEach(function(el){
+    el.addEventListener('input', render);
+    el.addEventListener('change', render);
+  });
+  document.getElementById('etPrint').addEventListener('click', function(){
+    if(!produto.value.trim()){
+      msg.textContent = 'Escreva o nome do produto para gerar as etiquetas.';
+      msg.classList.add('show'); produto.focus(); return;
+    }
+    if(!validade.value){
+      msg.textContent = 'Escolha a data de validade para gerar as etiquetas.';
+      msg.classList.add('show'); validade.focus(); return;
+    }
+    if(render()) window.print();
+  });
   render();
 })();
 </script>
