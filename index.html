@@ -236,6 +236,14 @@ details[id^="duvida-"]{scroll-margin-top:92px}
 .modelo-card{display:flex;flex-direction:column;gap:8px}
 .modelo-card p{flex:1}
 .modelo-card .btn{align-self:flex-start}
+.registro-interesse{background:var(--teal-soft);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,4vw,28px);margin-top:26px}
+.registro-interesse h3{color:var(--teal-2);font-size:20px;margin-bottom:6px}
+.registro-interesse p{color:var(--muted);margin:0 0 16px;max-width:640px}
+.registro-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.registro-form label{display:flex;flex-direction:column;gap:6px;font-weight:700;color:var(--teal-2);font-size:15px}
+.registro-form input,.registro-form select{font:inherit;font-weight:600;color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:50px;background:#fff;width:100%}
+.registro-form .et-actions{grid-column:1/-1}
+@media (max-width:560px){.registro-form{grid-template-columns:1fr}}
 @media (max-width:860px){.tools-grid{grid-template-columns:1fr}}
 @media (max-width:560px){.et-form{grid-template-columns:1fr}.et-folha{grid-template-columns:1fr}}
 @media print{
@@ -430,7 +438,7 @@ details[id^="duvida-"]{scroll-margin-top:92px}
   </section>
 
 
-  <!-- FERRAMENTAS GRATUITAS -->
+  <!-- FERRAMENTAS: acesso gratuito nesta etapa; registro de interesse opcional; estrutura preparada para acesso futuro pelo aplicativo/contato, sem travar o uso atual -->
   <section class="panel" id="panel-ferramentas" role="tabpanel">
     <div class="no-print">
       <span class="eyebrow"><i></i> Ferramentas gratuitas</span>
@@ -440,7 +448,7 @@ details[id^="duvida-"]{scroll-margin-top:92px}
       </div>
     </div>
 
-    <div class="section" id="gerador-etiquetas" style="margin-top:26px">
+    <div class="section" id="gerador-etiquetas" data-ferramenta="etiquetas-validade" data-acesso="gratuito" style="margin-top:26px">
       <div class="no-print">
         <h2>Gerador de etiquetas de validade</h2>
         <p>Preencha os campos, confira as etiquetas aqui embaixo e toque em imprimir. Saem várias por folha A4, prontinhas para recortar e colar nos produtos abertos ou fracionados.</p>
@@ -479,18 +487,44 @@ details[id^="duvida-"]{scroll-margin-top:92px}
         </form>
       </div>
       <div class="et-folha" id="etFolha" aria-live="polite"></div>
-      <p class="note no-print">Prefere preencher à mão? Baixe a folha de <a class="lnk" href="modelos/etiquetas-validade.pdf" download>etiquetas em branco em PDF</a>, aqui embaixo na biblioteca de modelos.</p>
+      <p class="note no-print">Prefere preencher à mão? Baixe a folha de <a class="lnk" href="modelos/etiquetas-validade.pdf" download data-download="etiquetas-validade" data-acesso="gratuito">etiquetas em branco em PDF</a>, aqui embaixo na biblioteca de modelos.</p>
     </div>
 
-    <div class="section no-print" id="biblioteca-modelos">
+    <div class="section no-print" id="biblioteca-modelos" data-ferramenta="biblioteca-modelos" data-acesso="gratuito">
       <h2>Biblioteca de modelos gratuitos</h2>
       <p>Modelos em PDF com a marca da Quali On, prontos para imprimir e deixar na parede ou na pasta da loja. Baixe quantos quiser, sem cadastro.</p>
       <div class="grid2">
-        <div class="card modelo-card"><div class="num">🌡</div><h3>Planilha de temperatura</h3><p>Para anotar a temperatura de geladeiras e freezers nos horários combinados com a equipe, um registro por linha.</p><a class="btn btn-primary" href="modelos/planilha-temperatura.pdf" download>Baixar PDF</a></div>
-        <div class="card modelo-card"><div class="num">🧽</div><h3>Controle de limpeza</h3><p>Quem limpou o quê, quando e quem conferiu. A folha na parede ajuda a não esquecer nenhum cantinho.</p><a class="btn btn-primary" href="modelos/controle-limpeza.pdf" download>Baixar PDF</a></div>
-        <div class="card modelo-card"><div class="num">📦</div><h3>Registro de recebimento</h3><p>Toda mercadoria que entra, anotada: produto, fornecedor, validade e como estava na chegada.</p><a class="btn btn-primary" href="modelos/registro-recebimento.pdf" download>Baixar PDF</a></div>
-        <div class="card modelo-card"><div class="num">🏷</div><h3>Etiquetas de validade</h3><p>Folha com 12 etiquetas em branco para recortar e preencher com caneta, do jeito clássico.</p><a class="btn btn-primary" href="modelos/etiquetas-validade.pdf" download>Baixar PDF</a></div>
-        <div class="card modelo-card"><div class="num">🗓</div><h3>Calendário de obrigações da loja</h3><p>Para colar na parede e anotar, mês a mês, o que vence na sua loja — sem perder nenhuma data de vista. Tem em A4 e em A3, para enxergar de longe.</p><div class="btns"><a class="btn btn-primary" href="modelos/calendario-obrigacoes-a4.pdf" download>Baixar A4</a><a class="btn btn-ghost" href="modelos/calendario-obrigacoes-a3.pdf" download>Baixar A3</a></div></div>
+        <div class="card modelo-card"><div class="num">🌡</div><h3>Planilha de temperatura</h3><p>Para anotar a temperatura de geladeiras e freezers nos horários combinados com a equipe, um registro por linha.</p><a class="btn btn-primary" href="modelos/planilha-temperatura.pdf" download data-download="planilha-temperatura" data-acesso="gratuito">Baixar PDF</a></div>
+        <div class="card modelo-card"><div class="num">🧽</div><h3>Controle de limpeza</h3><p>Quem limpou o quê, quando e quem conferiu. A folha na parede ajuda a não esquecer nenhum cantinho.</p><a class="btn btn-primary" href="modelos/controle-limpeza.pdf" download data-download="controle-limpeza" data-acesso="gratuito">Baixar PDF</a></div>
+        <div class="card modelo-card"><div class="num">📦</div><h3>Registro de recebimento</h3><p>Toda mercadoria que entra, anotada: produto, fornecedor, validade e como estava na chegada.</p><a class="btn btn-primary" href="modelos/registro-recebimento.pdf" download data-download="registro-recebimento" data-acesso="gratuito">Baixar PDF</a></div>
+        <div class="card modelo-card"><div class="num">🏷</div><h3>Etiquetas de validade</h3><p>Folha com 12 etiquetas em branco para recortar e preencher com caneta, do jeito clássico.</p><a class="btn btn-primary" href="modelos/etiquetas-validade.pdf" download data-download="etiquetas-validade" data-acesso="gratuito">Baixar PDF</a></div>
+        <div class="card modelo-card"><div class="num">🗓</div><h3>Calendário de obrigações da loja</h3><p>Para colar na parede e anotar, mês a mês, o que vence na sua loja — sem perder nenhuma data de vista. Tem em A4 e em A3, para enxergar de longe.</p><div class="btns"><a class="btn btn-primary" href="modelos/calendario-obrigacoes-a4.pdf" download data-download="calendario-obrigacoes-a4" data-acesso="gratuito">Baixar A4</a><a class="btn btn-ghost" href="modelos/calendario-obrigacoes-a3.pdf" download data-download="calendario-obrigacoes-a3" data-acesso="gratuito">Baixar A3</a></div></div>
+      </div>
+      <div class="registro-interesse" id="registro-interesse" data-ferramenta="registro-interesse" data-acesso="gratuito">
+        <h3>Quer ficar por dentro das novidades?</h3>
+        <p>Se quiser, deixe seu nome e WhatsApp e conte qual ferramenta mais ajuda sua loja. A gente avisa quando sair material novo. É opcional: baixar e usar as ferramentas continua livre, sem precisar deixar contato nenhum.</p>
+        <form class="registro-form" id="registroForm" autocomplete="on">
+          <label>Seu nome
+            <input type="text" id="regNome" placeholder="Como podemos te chamar?" maxlength="60" autocomplete="name">
+          </label>
+          <label>Seu WhatsApp
+            <input type="tel" id="regWhats" placeholder="(11) 99999-9999" maxlength="20" autocomplete="tel">
+          </label>
+          <label>O que mais ajuda sua loja?
+            <select id="regInteresse">
+              <option value="etiquetas de validade">Etiquetas de validade</option>
+              <option value="planilha de temperatura">Planilha de temperatura</option>
+              <option value="controle de limpeza">Controle de limpeza</option>
+              <option value="registro de recebimento">Registro de recebimento</option>
+              <option value="calendário de obrigações">Calendário de obrigações</option>
+              <option value="todos os modelos">Todos os modelos</option>
+            </select>
+          </label>
+          <div class="et-actions">
+            <button type="submit" class="btn btn-wa">Enviar pelo WhatsApp</button>
+            <span class="note" style="margin:0">Você só entra em contato se tocar no botão. Nada é enviado sem você confirmar no WhatsApp.</span>
+          </div>
+        </form>
       </div>
       <div class="banner">
         <div><h3>Quer um olhar junto na sua loja?</h3><p>Os modelos ajudam a organizar a rotina. Se quiser, um dos nossos consultores olha a loja com você pelo aplicativo, de qualquer lugar do Brasil — no ABC, também vamos até você.</p></div>
@@ -786,6 +820,31 @@ details[id^="duvida-"]{scroll-margin-top:92px}
     if(render()) window.print();
   });
   render();
+})();
+</script>
+<script>
+/* Ferramentas da Quali On: acesso gratuito nesta etapa.
+   Estrutura preparada para, no futuro, o acesso passar pelo aplicativo
+   ou por registro de contato, sem mudar os enderecos das ferramentas. */
+window.QUALION_FERRAMENTAS = {
+  acesso: 'gratuito',
+  registroOpcional: true,
+  ferramentas: ['etiquetas-validade','planilha-temperatura','controle-limpeza','registro-recebimento','calendario-obrigacoes']
+};
+(function(){
+  var form = document.getElementById('registroForm');
+  if(!form) return;
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var nome = document.getElementById('regNome').value.trim();
+    var whats = document.getElementById('regWhats').value.trim();
+    var interesse = document.getElementById('regInteresse').value;
+    var texto = 'Olá! Quero ficar por dentro das novidades das ferramentas da Quali On.' +
+      (nome ? ' Meu nome é ' + nome + '.' : '') +
+      ' O que mais ajuda minha loja: ' + interesse + '.' +
+      (whats ? ' Meu WhatsApp é ' + whats + '.' : '');
+    window.open('https://wa.me/5511947061188?text=' + encodeURIComponent(texto), '_blank', 'noopener');
+  });
 })();
 </script>
 </body>
