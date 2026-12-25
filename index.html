@@ -1013,14 +1013,11 @@ window.QUALION_FERRAMENTAS = {
 </script>
 
 <script>
-/* Medicao Quali On (sem ID inventado).
-   Para ativar o Google Analytics 4: criar a propriedade GA4 de
-   qualionconsultoria.com.br, copiar o ID de medicao (formato G-XXXXXXXXXX)
-   e preencher QUALION_GA_ID abaixo. Nada mais precisa mudar: os eventos
-   de clique ja estao ligados. Sem ID, nenhum script externo e carregado
-   e os eventos ficam apenas no dataLayer (prontos para GTM/GA4). */
+/* Medicao Quali On — Google Analytics 4 ativo (G-93466FZPWZ).
+   Eventos de clique ligados: WhatsApp, aplicativo, Instagram,
+   checklist e modelos, enviados ao GA4 e ao dataLayer. */
 (function(){
-  var QUALION_GA_ID = ""; /* preencher com o ID real G-... quando existir */
+  var QUALION_GA_ID = "G-93466FZPWZ";
   window.dataLayer = window.dataLayer || [];
   function track(evento, dados){
     var payload = Object.assign({event: evento}, dados || {});
